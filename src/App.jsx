@@ -8,10 +8,20 @@ function App() {
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
   const [isPublic, setIsPublic] = useState(false);
-
+  const [posts, setPosts] = useState([]);
+  const nuovoPost = {
+    author: author,
+    title: title,
+    body: body,
+    isPublic: isPublic
+  };
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setPosts([...posts, nuovoPost]);
+  };
   return (
     <div>
-      <form>
+      <form onSubmit={handleSubmit}>
         <div>
           <label>Author:</label>
           <input
@@ -49,9 +59,20 @@ function App() {
 
         <button type="submit">Submit</button>
 
+        <div>
+          <h2>Posts:</h2>
+          <ul>
+            {posts.map((post, index) => (
+              <li key={index}>
+                <h3>{post.title} {post.isPublic ? "(Public)" : "(Private)"}</h3>
+                <p>{post.body}</p>
+                <p><em>by {post.author}</em></p>
+              </li>
+            ))}
+          </ul>
+        </div>
+
       </form>
-
-
     </div>
   )
 }
